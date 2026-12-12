@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Organigramma SSFM Cagliari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinico, calmo, istituzionale
+   IDEA: piano di trattamento: la Scuola è l'isocentro, le strutture stanno sulle curve di isodose
+   PICTURE: mappa radiale interattiva Scuola → strutture → unità di tirocinio
+   COLOUR and TYPE: bianco, inchiostro, teal per la rete formativa, claret per le convenzioni, grigio per la didattica; Libre Franklin
+   LAYOUT: titolo breve, mappa grande a sinistra, scheda di dettaglio a destra; impilato sotto i 900px */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#1a1817,#e9eef0);--mut:light-dark(#5d6468,#9aa7ad);--line:light-dark(#dde3e6,#2a3a42);--panel:light-dark(#f3f6f7,#16232a);--core:light-dark(#12343b,#1f5a64);--rete:light-dark(#0d7680,#2fa3ad);--conv:light-dark(#990f3d,#d8577d);--did:light-dark(#5b6770,#8b98a0);--adm:light-dark(#8a5a00,#d6a24e);--warn:light-dark(#9a5b00,#e0a650)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Libre Franklin',system-ui,sans-serif;overflow-x:clip}
+header{max-width:1340px;margin:0 auto;padding:28px max(3vw,16px) 8px}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.05;font-weight:800;margin:0 0 6px;text-wrap:balance}
+.lede{color:var(--mut);margin:0 0 16px;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn{font:inherit;font-size:14px;min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.nd:focus-visible,a:focus-visible{outline:3px solid var(--rete);outline-offset:2px}
+.chip[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.sp{flex:1}
+input[type=search]{font:inherit;font-size:16px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(260px,100%)}
+#editbtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.editbar{display:none;margin-top:10px}.editing .editbar{display:flex}
+.note{font-size:14px;color:var(--warn);margin:10px 0 0}
+.wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;max-width:1340px;margin:0 auto;padding:12px max(3vw,16px) 24px}
+.fig{position:relative;height:min(80vh,760px);min-height:560px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+aside{background:var(--panel);border-radius:12px;padding:20px 22px;max-height:min(80vh,760px);min-height:560px;overflow:auto}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.fig{height:min(520px,110vw);min-height:0}aside{max-height:none;min-height:0}}
+.kick{font-size:13px;font-weight:600;margin:0;color:var(--mut)}
+h2{font-size:24px;line-height:1.15;margin:4px 0 4px;text-wrap:balance}
+h3{font-size:16px;margin:22px 0 6px;display:flex;gap:8px;align-items:baseline}
+h3 .n{font-weight:400;color:var(--mut);font-size:14px}
+h4{font-size:15px;margin:0 0 2px}
+.mut{color:var(--mut);margin:0 0 10px;font-size:15px}
+ul.ppl{list-style:none;padding:0;margin:0}
+ul.ppl li{padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+ul.ppl li span{color:var(--mut);display:block;font-size:13px}
+details summary{cursor:pointer;font-size:14px;color:var(--mut);padding:4px 0}
+.unit{border-top:1px solid var(--line);padding:12px 0}.unit.on{background:var(--bg);margin:0 -10px;padding:12px 10px;border-radius:8px}
+.unit p{margin:0 0 6px;font-size:14px}
+table.acts{width:100%;border-collapse:collapse;font-size:13px}
+.acts th{text-align:left;color:var(--mut);font-weight:500;padding:3px 6px 3px 0}
+.acts td{padding:3px 6px 3px 0;border-top:1px solid var(--line);vertical-align:top}
+.acts td:first-child,.acts td:last-child{white-space:nowrap}.acts td:last-child,.acts th:last-child{text-align:right}
+.crs td:first-child{white-space:normal}.crs td:nth-child(2){width:44%}
+.warnb{font-size:12px;font-weight:600;color:var(--warn);white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.danger{color:var(--conv);border-color:currentColor}
+mark{background:light-dark(#ffe9a8,#6b5500);color:inherit;border-radius:3px}
+label.f{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+label.f small{font-weight:400;color:var(--mut)}
+.fi{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea.fi{min-height:110px;resize:vertical}textarea.json{min-height:320px;font:13px/1.4 ui-monospace,monospace}
+.sl{font:600 13px 'Libre Franklin',sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.ul{font:12px 'Libre Franklin',sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.ab{font:700 10px 'Libre Franklin',sans-serif;fill:#fff;pointer-events:none}
+.ct{fill:#fff;font-family:'Libre Franklin',sans-serif;pointer-events:none}
+.nd,.core{cursor:pointer;outline:none}
+.nd circle{transition:r .15s}
+@media(prefers-reduced-motion:reduce){.nd circle{transition:none}}
+footer{max-width:1340px;margin:0 auto;padding:0 max(3vw,16px) 36px;font-size:13px;color:var(--mut)}
+</style></head><body>
+<header>
+<h1>Scuola di Specializzazione in Fisica Medica: rete dei tirocini</h1>
+<p class="lede">Strutture, unità e persone coinvolte nella formazione degli specializzandi dell'Università di Cagliari. Clicca sul cerchio centrale per la scheda della Scuola e del Dipartimento, oppure su una struttura per i suoi dettagli.</p>
+<div class="bar" id="bar">
+<span id="chips" class="bar"></span><span class="sp"></span>
+<input type="search" id="q" placeholder="Cerca una persona o un'attività" aria-label="Cerca">
+<button id="editbtn" aria-pressed="false">Modifica</button>
+</div>
+<div class="bar editbar" id="editbar">
+<button data-act="newstr">+ Struttura</button>
+<button data-act="json">Dati (JSON)</button>
+<button data-act="undo" id="undo">Annulla ultima modifica</button>
+</div>
+<p class="note" id="modnote" hidden>Le modifiche restano salvate solo in questo browser. Per renderle definitive apri "Dati (JSON)", copia il testo e invialo a chi gestisce la pagina. <button data-act="reset">Ripristina originale</button></p>
+</header>
+<main class="wrap">
+<div class="fig"><svg id="map" role="img" aria-label="Mappa radiale della Scuola e delle strutture collegate"></svg></div>
+<aside id="panel" aria-live="polite"></aside>
+</main>
+<footer>Dati aggiornati al 12 dicembre 2026. Fonti: programmazione didattica a.a. 2026/27, verbali del Consiglio della Scuola, siti istituzionali di UniCa e delle aziende sanitarie. Il pallino arancio segnala eventuali dati da verificare.</footer>
+<script>
+{
+const DEFAULT={
+school:{name:"Scuola di Specializzazione in Fisica Medica",dept:"Dipartimento di Fisica, Università degli Studi di Cagliari",sede:"Complesso Universitario di Monserrato",url:"https://web.unica.it/unica/it/crs_140_54.page",
+groups:[
+{title:"Direzione",items:["Attilio Vittorio Vargiu — Direttore, triennio 2026–2029","Viviana Fanti — Coordinatrice didattica e Vice Direttrice"]},
+{title:"Comitato Didattico",items:[]},
+{title:"Commissione Tirocini",note:"Pianifica e coordina i tirocini.",items:["Stefano Loi — coordinatore","Luigi Barberini","Marianna Loi","Sara Piras","Ignazio Solla"]},
+{title:"Specializzandi attivi",items:["Gianmarco Tiddia — I anno (a.a. 2025/26, dal 02/11/2026)","Vanessa Pinna — I anno (a.a. 2025/26, dal 02/11/2026)","Lorenzo Minnai — I anno (a.a. 2025/26, dal 02/11/2026)","Edoardo Antonaci — III anno, rappresentante in Consiglio","Paolo Stochino — III anno, rappresentante in Consiglio"]},
+{title:"Supporto amministrativo della Scuola",items:["Roberta Barra — Dipartimento di Fisica; gestione amministrativa della Scuola"]},
+{title:"Consiglio della Scuola",note:"Docenti e rappresentanti degli specializzandi.",items:["Luigi Barberini","Roberta Barra","Daniele Barrale","Rossana Bona","Pierluigi Bortignon","Matteo Ceccarelli","Daniele Chiriu","Corrado Cicalò","Andrea Contu","Silvia Durzu","Giuseppina Fadda","Viviana Fanti","Matteo Fraschini","Gianluca Gatto","Bruno Golosio","Claudia Lazzaro","Daniela Lintas","Marianna Loi","Stefano Loi","Francesco Loy","Piergiorgio Marini","Giovanna Massazza","Mariella Nieddu","Giorgio Nissardi","Franco Pinna","Sara Piras","Angela Poggiu","Luca Saba","Alessandra Serra","Ignazio Solla","Attilio Vittorio Vargiu","Romina Vargiu","Sergio Zucca","Edoardo Antonaci — rappresentante specializzandi","Paolo Stochino — rappresentante specializzandi"]},
+{title:"Insegnamenti frontali del Dipartimento di Fisica",items:["Attilio Vittorio Vargiu — Basi fisiche dell'ecografia e ultrasuoni (I anno)","Viviana Fanti — Radioprotezione I (I anno)","Bruno Golosio — Dosimetria delle radiazioni ionizzanti (I anno); Basi fisiche della diagnostica per immagini (I anno)","Matteo Ceccarelli — Biofisica (I anno)","Pierluigi Bortignon — Machine Learning per la Fisica (I anno)","Daniele Chiriu — Radiazioni non ionizzanti: laser biomedicali (II anno)","Igor Bodrenko — Radiobiologia (II anno)","Claudia Lazzaro — Analisi dati e metodi statistici (III anno, mutuato)"]},
+{title:"Insegnamenti da assegnare",note:"Da mettere a bando.",items:["Elettronica per la Medicina — II anno, 3 CFU (ING-INF/01)","Fondamenti di radioterapia oncologica — III anno, 2 CFU (MED/36)"]}
+],
+courses:[["I", "Anatomia", "2", "Francesco Loy", "Dip. Scienze Biomediche"], ["I", "Machine Learning per la Fisica", "2", "Pierluigi Bortignon", "Dip. di Fisica"], ["I", "Radiodiagnostica medica", "2", "Luca Saba", "Dip. Scienze Mediche e Sanità Pubblica"], ["I", "Biologia", "2", "Mariella Nieddu", "Dip. Scienze Biomediche"], ["I", "Biofisica", "2", "Matteo Ceccarelli", "Dip. di Fisica"], ["I", "Dosimetria delle radiazioni ionizzanti", "3", "Bruno Golosio", "Dip. di Fisica"], ["I", "Radioprotezione I", "2", "Viviana Fanti", "Dip. di Fisica"], ["I", "Tirocinio diagnostica per immagini I (parte frontale)", "1", "Sergio Zucca", "ARNAS Brotzu"], ["I", "Basi fisiche della diagnostica per immagini", "2", "Bruno Golosio", "Dip. di Fisica"], ["I", "Basi fisiche dell'ecografia e ultrasuoni", "1", "Attilio Vittorio Vargiu", "Dip. di Fisica"], ["I", "Tecnologie e strumentazione nucleare", "3", "Andrea Contu", "INFN Cagliari"], ["I", "Fisiologia", "2", "Romina Vargiu", "Dip. Scienze Biomediche"], ["II", "Elettronica per la Medicina", "3", "Da assegnare", "bando"], ["II", "Radiazioni non ionizzanti: campi elettromagnetici", "2", "Gianluca Gatto", "DIEE"], ["II", "Radioprotezione II", "2", "Stefano Loi", "già ARNAS Brotzu"], ["II", "Risonanza magnetica nucleare", "1", "Luigi Barberini", "AOU Cagliari"], ["II", "Basi fisiche della medicina nucleare", "2", "Corrado Cicalò", "INFN Cagliari"], ["II", "Radiazioni non ionizzanti", "1", "Gianluca Gatto", "DIEE"], ["II", "Radiazioni non ionizzanti: laser biomedicali", "1", "Daniele Chiriu", "Dip. di Fisica"], ["II", "Diagnostica per immagini in medicina nucleare", "1", "Alessandra Serra", "Dip. Scienze Mediche e Sanità Pubblica"], ["II", "Radiobiologia", "2", "Igor Bodrenko", "Dip. di Fisica"], ["II", "Lingua inglese", "3", "Centro Linguistico di Ateneo", "CLA"], ["II", "Applicazioni avanzate di informatica medica", "2", "Matteo Fraschini", "DIEE"], ["III", "Basi fisiche della radioterapia e dosimetria", "2", "Giorgio Nissardi", "ARNAS Brotzu"], ["III", "Analisi dati e metodi statistici (mutuato)", "2", "Claudia Lazzaro", "Dip. di Fisica"], ["III", "Fondamenti di radioterapia oncologica", "2", "Da assegnare", "bando"], ["III", "Tirocinio brachiterapia I (parte frontale)", "1", "Sara Piras / Piergiorgio Marini", "ARNAS Brotzu / AOU Sassari"], ["III", "Tirocinio radioterapia I (parte frontale)", "1", "Giuseppina Fadda / Giovanna Massazza / Angela Poggiu", "ARNAS Brotzu / ARNAS Brotzu / AOU Sassari"], ["III", "Tirocinio terapia radiometabolica (parte frontale)", "1", "Mattia Spada / Angela Poggiu", "ARNAS Brotzu / AOU Sassari"], ["III", "Radioprotezione III", "2", "Marianna Loi", "ASL Cagliari"]]},
+structures:[
+{id:"brotzu",name:"ARNAS G. Brotzu",short:"ARNAS Brotzu",abbr:"BRZ",cat:"rete",city:"Cagliari",url:"https://www.aobrotzu.it",ref:"Sergio Zucca — Direttore della Fisica Sanitaria",desc:"Comprende anche l'Ospedale Oncologico A. Businco e il Microcitemico A. Cao. Qui opera la maggior parte dei docenti SSN della Scuola. La Fisica Sanitaria ha sede principale al P.O. Businco e una sede distaccata al P.O. San Michele.",units:[
+{name:"Fisica Sanitaria — Diagnostica per immagini",short:"Diagnostica per immagini",people:["Sergio Zucca"],acts:[["I","Tirocinio diagnostica per immagini I","1 + 10"]]},
+{name:"Fisica Sanitaria — Radioprotezione",short:"Radioprotezione",people:["Stefano Loi"],acts:[["II","Radioprotezione II","2 + 12"]]},
+{name:"Medicina nucleare",people:["Silvia Durzu"],acts:[["II","Tirocinio medicina nucleare (con F. Pinna, AOU Sassari)","14"]]},
+{name:"Radioterapia",people:["Giuseppina Fadda","Giovanna Massazza","Daniele Barrale","Giorgio Nissardi"],acts:[["III","Tirocinio radioterapia I (Fadda, Massazza, con A. Poggiu, AOU Sassari)","1 + 6"],["III","Tirocinio radioterapia II (Barrale, con A. Poggiu, AOU Sassari)","6"],["III","Basi fisiche della radioterapia e dosimetria (Nissardi)","2"]]},
+{name:"Brachiterapia",people:["Sara Piras"],acts:[["III","Tirocinio brachiterapia I (con P. Marini, AOU Sassari)","1 + 1"],["III","Tirocinio brachiterapia II (con R. Bona, AOU Sassari)","2"]]},
+{name:"Terapia radiometabolica",people:["Mattia Spada"],acts:[["III","Tirocinio terapia radiometabolica (con A. Poggiu, AOU Sassari)","1 + 6"]]}]},
+{id:"aouca",name:"AOU di Cagliari — Policlinico Duilio Casula",short:"AOU Cagliari",abbr:"AOU",cat:"rete",city:"Monserrato",url:"https://www.aoucagliari.it",ref:"Luigi Barberini — fisico medico",desc:"Azienda Ospedaliero-Universitaria. Un solo fisico medico in organico.",units:[
+{name:"Fisica medica",people:["Luigi Barberini"],acts:[["I","Tirocinio radioprotezione I","12"],["II","Risonanza magnetica nucleare","1 + 3"]]}]},
+{id:"asl",name:"ASL Cagliari — Fisica Sanitaria",short:"ASL Cagliari",abbr:"ASL",cat:"rete",city:"Cagliari",ref:"Marianna Loi, Ignazio Solla — dirigenti fisici medici",desc:"Tutti i fisici medici dell'ASL possono essere docenti della Scuola. Marianna Loi e Ignazio Solla operavano in precedenza al P.O. Binaghi.",units:[
+{name:"Radioprotezione",people:["Marianna Loi"],acts:[["III","Radioprotezione III","2 + 12"]]},
+{name:"Diagnostica per immagini",people:["Ignazio Solla"],acts:[["II","Tirocinio diagnostica per immagini II","12"]]}]},
+{id:"aouss",name:"AOU di Sassari — S.S.D. Fisica Sanitaria",short:"AOU Sassari",abbr:"SS",cat:"rete",city:"Sassari",url:"https://www.aousassari.it",ref:"Piergiorgio Marini — responsabile S.S.D. Fisica Sanitaria",desc:"Quattro dirigenti fisici medici dell'AOU sono co-docenti dei tirocini: gli specializzandi possono svolgere a Sassari parte del percorso, in particolare il III anno. Altri dirigenti fisici medici della struttura: Giacomo Serra, Luisella Stori.",units:[
+{name:"Brachiterapia",people:["Piergiorgio Marini","Rossana Bona"],acts:[["III","Tirocinio brachiterapia I (Marini, con S. Piras)","1 + 1"],["III","Tirocinio brachiterapia II (Bona, con S. Piras)","2"]]},
+{name:"Radioterapia e terapia radiometabolica",short:"Radioterapia e radiometabolica",people:["Angela Poggiu"],acts:[["III","Tirocinio radioterapia I","1 + 6"],["III","Tirocinio radioterapia II","6"],["III","Tirocinio terapia radiometabolica","1 + 6"]]},
+{name:"Medicina nucleare",people:["Franco Pinna"],acts:[["II","Tirocinio medicina nucleare (con S. Durzu)","14"]]}]},
+{id:"mater",name:"Mater Olbia Hospital",short:"Mater Olbia",abbr:"MAT",cat:"conv",city:"Olbia",url:"https://www.materolbia.com",ref:"Davide Cusumano — dirigente fisico medico",desc:"Non fa parte della rete formativa: convenzione per i tirocini degli specializzandi. Cusumano coordina la sezione regionale dell'AIFM.",units:[
+{name:"Fisica medica",people:["Davide Cusumano"],acts:[]}]},
+{id:"dsb",name:"Dipartimento di Scienze Biomediche",short:"Scienze Biomediche",abbr:"DSB",cat:"did",city:"Monserrato",desc:"Insegnamenti di base del I anno.",units:[
+{name:"Francesco Loy",people:["Francesco Loy"],acts:[["I","Anatomia","2"]]},
+{name:"Mariella Nieddu",people:["Mariella Nieddu"],acts:[["I","Biologia","2"]]},
+{name:"Romina Vargiu",people:["Romina Vargiu"],acts:[["I","Fisiologia","2"]]}]},
+{id:"dsmsp",name:"Dipartimento di Scienze Mediche e Sanità Pubblica",short:"Sc. Mediche e Sanità Pubbl.",abbr:"DSM",cat:"did",city:"Monserrato",units:[
+{name:"Luca Saba",people:["Luca Saba"],acts:[["I","Radiodiagnostica medica","2"]]},
+{name:"Alessandra Serra",people:["Alessandra Serra"],acts:[["II","Diagnostica per immagini in medicina nucleare","1"]]}]},
+{id:"infn",name:"INFN — Sezione di Cagliari",short:"INFN Cagliari",abbr:"INFN",cat:"did",city:"Monserrato",url:"https://www.ca.infn.it",desc:"Incarichi di insegnamento in base alla convenzione UniCa–INFN.",units:[
+{name:"Andrea Contu",people:["Andrea Contu"],acts:[["I","Tecnologie e strumentazione nucleare","3"]]},
+{name:"Corrado Cicalò",people:["Corrado Cicalò"],acts:[["II","Basi fisiche della medicina nucleare","2"]]}]},
+{id:"diee",name:"Dipartimento di Ingegneria Elettrica ed Elettronica",short:"Ingegneria (DIEE)",abbr:"DIEE",cat:"did",city:"Cagliari",units:[
+{name:"Gianluca Gatto",people:["Gianluca Gatto"],acts:[["II","Radiazioni non ionizzanti: campi elettromagnetici","2 + 1"],["II","Radiazioni non ionizzanti","1"]]},
+{name:"Matteo Fraschini",people:["Matteo Fraschini"],acts:[["II","Applicazioni avanzate di informatica medica","2"]]}]},
+{id:"cla",name:"Centro Linguistico di Ateneo",short:"Centro Linguistico",abbr:"CLA",cat:"did",city:"Cagliari",units:[],desc:"Lingua inglese, II anno (3 CFU)."},
+{id:"sds-med",name:"Facoltà di Medicina e Chirurgia — Ufficio di coordinamento e supporto delle Scuole di Specializzazione di Area Sanitaria",short:"Ufficio SdS Area Sanitaria",abbr:"SdS",cat:"adm",city:"Monserrato",url:"https://web.unica.it/unica/it/crs_140_3_1.page",ref:"Alberto Coppola — Funzionario responsabile",desc:"Coordina le Scuole di area sanitaria per conto della Facoltà: regolamento, elezioni dei Direttori, linee guida e convenzioni per i tirocini, programmazione didattica ed ESSE3, sito web, corsi comuni, accreditamento, sessioni di diploma, visite mediche e corsi sulla sicurezza. Ricevimento su appuntamento.",units:[
+{name:"Alberto Coppola",people:["Alberto Coppola"],acts:[],info:["Funzionario responsabile","alberto.coppola@unica.it · sds.areasanitaria@unica.it","Tel. 070 675 3129 · 333 492 7436","Cittadella Universitaria di Monserrato, Blocco I, 2° piano"]}]},
+{id:"ddo",name:"Direzione per la Didattica e l'Orientamento — Settore Scuole di Specializzazione ed Esami di Stato",short:"Segreteria post lauream",abbr:"DDO",cat:"adm",city:"Cagliari",url:"https://www.unica.it/it/ateneo/organizzazione/organo-di-gestione/direzioni-coordinamenti-e-settori/direzione-didattica-e",ref:"Giuseppa Locci — Dirigente; Monica Lai — Responsabile del Settore",desc:"Segreteria post lauream dell'Ateneo: bandi di ammissione, immatricolazioni e carriere degli specializzandi, borse e indennità, decreti rettorali, conseguimento del titolo. Email del Settore: specializzazioni@unica.it.",units:[
+{name:"Giuseppa Locci",people:["Giuseppa Locci"],acts:[],info:["Dirigente","glocci@amm.unica.it · Tel. 070 675 2060","Via Università 40, Cagliari"]},
+{name:"Alessandra Ortu",people:["Alessandra Ortu"],acts:[],info:["Coordinatrice Orientamento e Post Lauream","aortu@amm.unica.it · Tel. 070 675 2045"]},
+{name:"Monica Lai",people:["Monica Lai"],acts:[],info:["Responsabile del Settore","monica.lai@amm.unica.it · Tel. 070 675 2089"]},
+{name:"Stefania Putzulu",people:["Stefania Putzulu"],acts:[],info:["Collaboratrice","sputzulu@amm.unica.it · Tel. 070 675 6497","Via San Giorgio 12, Cagliari"]},
+{name:"Stefania Massa",people:["Stefania Massa"],acts:[],info:["Collaboratrice","stefamassa@amm.unica.it · Tel. 070 675 6499"]},
+{name:"Alessandra Maccioni",people:["Alessandra Maccioni"],acts:[],info:["Collaboratrice","alessandra.maccioni@amm.unica.it · Tel. 070 675 6496"]},
+{name:"Valeria Doratiotto",people:["Valeria Doratiotto"],acts:[],info:["Collaboratrice","valeria.doratiotto@unica.it · Tel. 070 675 6415"]}]}
+]};
+const KEY='ssfm-organigramma-v12',clone=o=>JSON.parse(JSON.stringify(o));
+let D=null;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!D||!Array.isArray(D.structures)||!D.school)D=clone(DEFAULT);
+let sel={t:'school'},edit=false,q='',form=null;const hidden=new Set(),hist=[];
+const CAT={rete:{label:'Rete formativa',c:'var(--rete)'},conv:{label:'Convenzioni per tirocini',c:'var(--conv)'},did:{label:'Didattica frontale',c:'var(--did)'},adm:{label:'Supporto amministrativo',c:'var(--adm)'}};
+const ORDER=['rete','conv','did','adm'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const trunc=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+const hl=s=>{const e=esc(s);if(!q)return e;const i=s.toLowerCase().indexOf(q);return i<0?e:esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))};
+const match=o=>!!q&&JSON.stringify(o).toLowerCase().includes(q);
+const $=id=>document.getElementById(id),svg=$('map'),panel=$('panel');
+function commit(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}renderAll()}
+function change(fn){hist.push(clone(D));if(hist.length>40)hist.shift();fn();commit()}
+
+function draw(){
+const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+const narrow=W<560,cx=W/2,cy=H/2,kx=Math.min(1.5,Math.max(1,W/H*.92)),room=narrow?18:160;
+const R=Math.max(90,Math.min((W/2-room)/(.8*kx),(H/2-28)/.8));
+const list=D.structures.filter(s=>!hidden.has(s.cat)).sort((a,b)=>ORDER.indexOf(a.cat)-ORDER.indexOf(b.cat));
+const sat=s=>(s.cat==='rete'||s.cat==='conv')&&(s.units||[]).length>0;
+const wt=s=>sat(s)?Math.max(1.3,s.units.length*.8):1,tot=list.reduce((t,s)=>t+wt(s),0)||1;
+const R1=R*.5,R2=R*.8,rc=Math.max(46,Math.min(74,R*.2)),rs=Math.max(13,Math.min(21,R*.058));
+const P=(a,r)=>[cx+Math.cos(a)*r*kx,cy+Math.sin(a)*r];
+let a=-Math.PI/2-(list.length?wt(list[0])/tot*Math.PI:0);
+let rings='',edges='',nodes='',labels='',arcs='';const span={};
+for(const r of [R1,R2])rings+=`<ellipse cx="${cx}" cy="${cy}" rx="${r*kx}" ry="${r}" fill="none" style="stroke:var(--line)" stroke-dasharray="3 5"/>`;
+const anySel=sel.t==='str';
+for(const s of list){
+ const w=wt(s),a0=a,a1=a+w/tot*2*Math.PI,m=(a0+a1)/2;a=a1;
+ (span[s.cat]??=[a0,a1])[1]=a1;
+ const [x,y]=P(m,R1),on=anySel&&sel.id===s.id,hit=match(s),dim=(anySel&&!on)||(q&&!hit),col=CAT[s.cat]?.c||'var(--did)';
+ edges+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" style="stroke:${col}" stroke-width="${on?2.5:1.4}" opacity="${dim?.2:.7}"/>`;
+ const us=sat(s)?s.units:[],n=us.length;
+ us.forEach((u,j)=>{
+  const ua=n===1?m:a0+(j+.5)*(a1-a0)/n,[ux,uy]=P(ua,R2),uon=on&&sel.u===j,uh=match(u),ud=dim&&!(q&&uh);
+  edges+=`<line x1="${x}" y1="${y}" x2="${ux}" y2="${uy}" style="stroke:${col}" stroke-width="1" opacity="${ud?.18:.5}"/>`;
+  nodes+=`<g class="nd" data-s="${esc(s.id)}" data-u="${j}" opacity="${ud?.3:1}" tabindex="0" role="button" aria-label="${esc(u.name)}"><title>${esc(u.name)}</title><circle cx="${ux}" cy="${uy}" r="${uon||(q&&uh)?9:6.5}" style="fill:var(--bg);stroke:${col}" stroke-width="${uon?3.5:2}"/>${u.verify?`<circle cx="${ux+6}" cy="${uy-6}" r="3" style="fill:var(--warn)"/>`:''}</g>`;
+  if(!narrow){const c=Math.cos(ua),anc=c>.06?'start':c<-.06?'end':'middle',dx=c>.06?12:c<-.06?-12:0,dy=Math.abs(c)<=.06?(Math.sin(ua)>0?22:-13):4;
+   labels+=`<text class="ul" x="${ux+dx}" y="${uy+dy}" text-anchor="${anc}" opacity="${ud?.3:1}">${esc(trunc(u.short||u.name,narrow?20:24))}</text>`}
+ });
+ nodes+=`<g class="nd" data-s="${esc(s.id)}" opacity="${dim?.35:1}" tabindex="0" role="button" aria-label="${esc(s.name)}"><title>${esc(s.name)}</title><circle cx="${x}" cy="${y}" r="${rs+(on||hit?3:0)}" style="fill:${col};stroke:${on||hit?'var(--ink)':'var(--bg)'}" stroke-width="${on||hit?3:2}"/><text class="ab" x="${x}" y="${y+3.5}" text-anchor="middle">${esc((s.abbr||'').slice(0,4))}</text>${s.verify?`<circle cx="${x+rs*.75}" cy="${y-rs*.75}" r="4" style="fill:var(--warn);stroke:var(--bg)" stroke-width="1.5"/>`:''}</g>`;
+ const c=Math.cos(m),sn=Math.sin(m);let lx=x,ly,anc='middle';
+ if(!n&&!narrow){const off=rs+8;lx=x+c*off*kx;ly=y+sn*off+4;anc=c>.15?'start':c<-.15?'end':'middle';if(anc==='middle')ly+=sn>0?10:-2}
+ else if(Math.abs(c)<.5)ly=sn>0?y-rs-9:y+rs+17;
+ else ly=y+rs+16;
+ if(!narrow||on||hit)labels+=`<text class="sl" x="${lx}" y="${ly}" text-anchor="${anc}" opacity="${dim?.35:1}">${esc(trunc(s.short||s.name,narrow?16:26))}</text>`;
+}
+for(const [k,[b0,b1]] of Object.entries(span)){let d='';const rr=rc+11,st=Math.max(8,Math.ceil((b1-b0)*20));for(let i=0;i<=st;i++){const t=b0+(b1-b0)*i/st+(i===0?.03:i===st?-.03:0);d+=(i?'L':'M')+(cx+Math.cos(t)*rr)+' '+(cy+Math.sin(t)*rr)}arcs+=`<path d="${d}" fill="none" style="stroke:${CAT[k]?.c}" stroke-width="5" stroke-linecap="round"/>`}
+const sh=q&&match(D.school),cs=sel.t==='school';
+const core=`<g class="core" tabindex="0" role="button" aria-label="Scheda della Scuola e del Dipartimento"><title>Scheda della Scuola e del Dipartimento</title><circle cx="${cx}" cy="${cy}" r="${rc}" style="fill:var(--core);stroke:${sh||cs?'var(--ink)':'var(--bg)'}" stroke-width="${sh?4:2}"/><text class="ct" x="${cx}" y="${cy-rc*.22}" text-anchor="middle" font-size="${Math.round(rc*.2)}" font-weight="500">Scuola di Spec.</text><text class="ct" x="${cx}" y="${cy+rc*.08}" text-anchor="middle" font-size="${Math.round(rc*.25)}" font-weight="800">Fisica Medica</text><text class="ct" x="${cx}" y="${cy+rc*.38}" text-anchor="middle" font-size="${Math.round(rc*.17)}" opacity=".85">Dip. di Fisica</text></g>`;
+svg.innerHTML=rings+arcs+edges+core+nodes+labels;
+}
+
+const br=t=>String(t).split(/;\s*/).map(hl).join('<br>');
+function li(it){const p=String(it).split(' — ');return `<li>${hl(p[0])}${p[1]?`<span>${br(p.slice(1).join(' — '))}</span>`:''}</li>`}
+function schoolHTML(){
+const S=D.school;
+return `<p class="kick">Centro della rete</p><h2>${esc(S.name)}</h2><p class="mut">${esc(S.dept)} · ${esc(S.sede)}</p>
+<a class="btn" href="${esc(S.url)}" target="_blank" rel="noopener">Pagina della Scuola su unica.it ↗</a>
+${S.groups.map((g,i)=>{const body=g.items.length?`<ul class="ppl">${g.items.map(li).join('')}</ul>`:'',long=g.items.length>10&&!edit&&!(q&&match(g));
+return `<section><h3>${esc(g.title)}${g.items.length?` <span class="n">${g.items.length}</span>`:''}</h3>${g.note?`<p class="mut">${esc(g.note)}</p>`:''}${long?`<details><summary>Mostra l'elenco completo</summary>${body}</details>`:body}${edit?`<div class="row"><button data-act="editgroup" data-g="${i}">Modifica elenco</button></div>`:''}</section>`}).join('')}${coursesHTML()}`}
+function docCell(d,a){const n=String(d||'').split(' / '),f=String(a||'').split(' / '),m=f.length===n.length?f:n.map((_,i)=>i===n.length-1?String(a||''):'');return n.map((x,i)=>`${hl(x)}${m[i]?`<br><span style="color:var(--mut)">${hl(m[i])}</span>`:''}`).join('<div style="height:6px"></div>')}
+function coursesHTML(){
+const C=D.school.courses||[],open=edit||(q&&match(C));
+const yrs=['I','II','III'].filter(y=>C.some(r=>r[0]===y));
+const tbl=yrs.map(y=>{const rows=C.filter(r=>r[0]===y),tot=rows.reduce((t,r)=>t+(parseFloat(r[2])||0),0);
+ return `<h4 style="margin-top:14px">${esc(y)} anno <span class="n" style="font-weight:400;color:var(--mut)">· ${tot} CFU frontali</span></h4><table class="acts crs"><thead><tr><th>Insegnamento</th><th>Docente e appartenenza</th><th>CFU</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${hl(r[1]||'')}</td><td>${docCell(r[3],r[4])}</td><td>${esc(r[2]||'')}</td></tr>`).join('')}</tbody></table>`}).join('');
+return `<section><h3>Tutti gli insegnamenti frontali <span class="n">${C.length}</span></h3><p class="mut">Programmazione didattica a.a. 2026/27, per anno di corso, con l'appartenenza di ciascun docente.</p><details${open?' open':''}><summary>Mostra il piano completo</summary>${tbl}</details>${edit?`<div class="row"><button data-act="editcourses">Modifica elenco</button></div>`:''}</section>`}
+function strHTML(s){
+const c=CAT[s.cat]||CAT.did,us=s.units||[];
+return `<div class="row" style="margin:0 0 12px"><button data-act="home">← Torna alla Scuola</button></div>
+<p class="kick" style="color:${c.c}">${esc(c.label)}</p><h2>${esc(s.name)}</h2><p class="mut">${esc(s.city||'')}</p>
+${s.verify?`<p class="warnb">Dati da verificare</p>`:''}${s.desc?`<p>${hl(s.desc)}</p>`:''}${s.ref?`<p><b>Referente:</b><br>${br(s.ref)}</p>`:''}
+${s.url?`<a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">Sito della struttura ↗</a>`:''}
+<h3>${s.cat==='did'?'Docenti e insegnamenti':s.cat==='adm'?'Persone e contatti':'Unità e attività'} <span class="n">${us.length}</span></h3>
+${us.length?'':`<p class="mut">Nessuna unità inserita.</p>`}
+${us.map((u,j)=>`<div class="unit${sel.u===j?' on':''}" data-ui="${j}"><h4>${hl(u.name)}${u.verify?' <span class="warnb">· da verificare</span>':''}</h4>
+${(u.people||[]).length&&!(u.people.length===1&&u.people[0]===u.name)?`<p>${hl(u.people.join(', '))}</p>`:''}
+${(u.info||[]).length?`<p class="mut" style="font-size:14px;margin:2px 0 6px">${u.info.map(hl).join('<br>')}</p>`:''}${(u.acts||[]).length?`<table class="acts"><thead><tr><th>Anno</th><th>Attività</th><th>CFU</th></tr></thead><tbody>${u.acts.map(r=>`<tr><td>${esc(r[0])}</td><td>${hl(r[1]||'')}</td><td>${esc(r[2]||'')}</td></tr>`).join('')}</tbody></table>`:''}
+${edit?`<div class="row"><button data-act="editunit" data-j="${j}">Modifica</button><button class="danger" data-act="delunit" data-j="${j}">Rimuovi</button></div>`:''}</div>`).join('')}
+${edit?`<div class="row" style="margin-top:18px"><button data-act="addunit">+ Unità</button><button data-act="editstr">Modifica struttura</button><button class="danger" data-act="delstr">Rimuovi struttura</button></div>`:''}`}
+
+const F={
+str:[['name','Nome completo'],['short','Nome breve sulla mappa'],['abbr','Sigla nel cerchio','max 4 lettere'],['cat','Tipo','select'],['city','Città'],['ref','Referente','es. Nome Cognome — ruolo'],['url','Sito web','https://…'],['desc','Descrizione','area'],['verify','Dati da verificare','check']],
+unit:[['name','Nome dell\'unità o del docente'],['short','Nome breve sulla mappa'],['people','Persone','separate da virgola'],['acts','Attività','area','una per riga: Anno | Attività | CFU'],['info','Ruolo, contatti e note','area','una voce per riga'],['verify','Dati da verificare','check']],
+group:[['title','Titolo'],['note','Nota'],['items','Elenco','area','una persona per riga; il ruolo dopo " — "; più corsi separati da ";" vanno a capo']],
+courses:[['items','Insegnamenti','area','uno per riga: Anno | Insegnamento | CFU | Docente | Appartenenza']]};
+function field([k,l,t,h],v){
+ const lab=`<label class="f" for="f_${k}">${esc(l)}${h||(t&&!['select','area','check'].includes(t))?` <small>${esc(h||t)}</small>`:''}</label>`;
+ if(t==='select')return lab+`<select class="fi" id="f_${k}">${ORDER.map(o=>`<option value="${o}"${v===o?' selected':''}>${esc(CAT[o].label)}</option>`).join('')}</select>`;
+ if(t==='area')return lab+`<textarea class="fi" id="f_${k}">${esc(v||'')}</textarea>`;
+ if(t==='check')return `<label class="f"><input type="checkbox" id="f_${k}"${v?' checked':''}> ${esc(l)}</label>`;
+ return lab+`<input class="fi" id="f_${k}" value="${esc(v||'')}">`}
+function formHTML(){
+ if(form.kind==='json')return `<h2>Dati della mappa</h2><p class="mut">Copia questo testo per conservare le modifiche, oppure incolla qui dati salvati in precedenza e premi Applica.</p><textarea class="fi json" id="f_json">${esc(JSON.stringify(D,null,1))}</textarea><p class="warnb" id="jerr"></p><div class="row"><button data-act="copy">Copia</button><button data-act="applyjson">Applica</button><button data-act="cancel">Chiudi</button></div>`;
+ const v=form.vals,titles={courses:'Modifica insegnamenti frontali',str:form.idx==null?'Nuova struttura':'Modifica struttura',unit:form.j==null?'Nuova unità':'Modifica unità',group:'Modifica elenco'};
+ return `<h2>${titles[form.kind]}</h2><form id="frm">${F[form.kind].map(f=>field(f,v[f[0]])).join('')}<div class="row" style="margin-top:16px"><button type="submit">Salva</button><button type="button" data-act="cancel">Annulla</button></div></form>`}
+function readForm(){const o={};for(const [k,,t] of F[form.kind]){const e=$('f_'+k);o[k]=t==='check'?e.checked:e.value.trim()}return o}
+
+function renderPanel(){
+ if(form){panel.innerHTML=formHTML();return}
+ const s=sel.t==='str'&&D.structures.find(x=>x.id===sel.id);if(!s)sel={t:'school'};
+ panel.innerHTML=s?strHTML(s):schoolHTML();
+ if(s&&sel.u!=null)panel.querySelector(`[data-ui="${sel.u}"]`)?.scrollIntoView({block:'nearest'});
+}
+function renderChips(){
+ $('chips').innerHTML=ORDER.map(k=>{const n=D.structures.filter(s=>s.cat===k).length;return `<button class="chip" data-cat="${k}" aria-pressed="${!hidden.has(k)}"><span class="dot" style="background:${CAT[k].c}"></span>${esc(CAT[k].label)} (${n})</button>`}).join('');
+ $('modnote').hidden=JSON.stringify(D)===JSON.stringify(DEFAULT);$('undo').disabled=!hist.length;
+ document.body.classList.toggle('editing',edit);$('editbtn').setAttribute('aria-pressed',edit);
+}
+function renderAll(){renderChips();draw();renderPanel()}
+
+const cur=()=>D.structures.find(x=>x.id===sel.id);
+function act(a,b){
+ if(a==='home'){sel={t:'school'};form=null}
+ else if(a==='newstr'){form={kind:'str',vals:{cat:'rete'}}}
+ else if(a==='editstr'){const s=cur();form={kind:'str',idx:D.structures.indexOf(s),vals:s}}
+ else if(a==='addunit'){form={kind:'unit',vals:{}}}
+ else if(a==='editunit'){const u=cur().units[+b.dataset.j];form={kind:'unit',j:+b.dataset.j,vals:{...u,people:(u.people||[]).join(', '),acts:(u.acts||[]).map(r=>r.join(' | ')).join('\n'),info:(u.info||[]).join('\n')}}}
+ else if(a==='editgroup'){const g=D.school.groups[+b.dataset.g];form={kind:'group',g:+b.dataset.g,vals:{...g,items:g.items.join('\n')}}}
+ else if(a==='editcourses'){form={kind:'courses',vals:{items:(D.school.courses||[]).map(r=>r.join(' | ')).join('\n')}}}
+ else if(a==='json'){form={kind:'json'}}
+ else if(a==='cancel'){form=null}
+ else if(a==='delunit'||a==='delstr'||a==='reset'){
+  if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Clicca di nuovo per confermare';return}
+  if(a==='delunit'){change(()=>{cur().units.splice(+b.dataset.j,1);sel.u=null});return}
+  if(a==='delstr'){change(()=>{D.structures=D.structures.filter(x=>x.id!==sel.id);sel={t:'school'}});return}
+  change(()=>{D=clone(DEFAULT);sel={t:'school'};form=null});return}
+ else if(a==='undo'){if(hist.length){D=hist.pop();form=null;commit()}return}
+ else if(a==='copy'){const t=$('f_json');navigator.clipboard?.writeText(t.value).then(()=>{b.textContent='Copiato'},()=>{t.select()})??t.select();return}
+ else if(a==='applyjson'){try{const n=JSON.parse($('f_json').value);if(!n.school||!Array.isArray(n.structures))throw 0;change(()=>{D=n;form=null;sel={t:'school'}})}catch(e){$('jerr').textContent='Il testo non è valido: controlla di averlo incollato per intero.'}return}
+ renderAll();panel.scrollTop=0;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(b){e.preventDefault();act(b.dataset.act,b);return}
+ const c=e.target.closest('.chip');if(c){const k=c.dataset.cat;hidden.has(k)?hidden.delete(k):hidden.add(k);renderAll();return}
+ const n=e.target.closest('.nd');if(n){pick(n);return}
+ if(e.target.closest('.core')){sel={t:'school'};form=null;renderAll();if(innerWidth<=900)panel.scrollIntoView({behavior:'smooth',block:'start'})}
+});
+function pick(n){sel={t:'str',id:n.dataset.s,u:n.dataset.u!=null?+n.dataset.u:null};form=null;renderAll();if(innerWidth<=900)panel.scrollIntoView({behavior:'smooth',block:'start'})}
+svg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const n=e.target.closest('.nd');if(n){e.preventDefault();pick(n)}else if(e.target.closest('.core')){e.preventDefault();sel={t:'school'};form=null;renderAll()}});
+panel.addEventListener('submit',e=>{
+ e.preventDefault();const v=readForm();if(form.kind!=='courses'&&!v.title&&!v.name){alertMsg();return}
+ change(()=>{
+  if(form.kind==='str'){const o={...v,abbr:(v.abbr||v.name.slice(0,3)).toUpperCase().slice(0,4)};
+   if(form.idx==null){o.id=(v.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,24)||'s')+'-'+Date.now().toString(36);o.units=[];D.structures.push(o);sel={t:'str',id:o.id}}
+   else Object.assign(D.structures[form.idx],o)}
+  else if(form.kind==='unit'){const u={name:v.name,short:v.short,verify:v.verify,people:v.people.split(',').map(x=>x.trim()).filter(Boolean),acts:v.acts.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(r=>r.join('')),info:v.info.split('\n').map(x=>x.trim()).filter(Boolean)};
+   const s=cur();s.units=s.units||[];if(form.j==null){s.units.push(u);sel.u=s.units.length-1}else s.units[form.j]=u}
+  else if(form.kind==='courses'){D.school.courses=v.items.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(r=>r.join(''))}
+  else if(form.kind==='group'){Object.assign(D.school.groups[form.g],{title:v.title,note:v.note,items:v.items.split('\n').map(x=>x.trim()).filter(Boolean)})}
+  form=null});
+});
+function alertMsg(){const f=$('frm');if(f&&!f.querySelector('.warnb'))f.insertAdjacentHTML('afterbegin','<p class="warnb">Il nome è obbligatorio.</p>')}
+$('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();if(q.length<2)q='';draw();if(!form)renderPanel()});
+$('editbtn').addEventListener('click',()=>{edit=!edit;form=null;renderAll()});
+const ro=new ResizeObserver(draw);ro.observe(svg);
+renderAll();
+}
+</script>
+</body></html>
