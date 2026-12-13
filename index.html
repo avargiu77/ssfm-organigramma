@@ -78,79 +78,20 @@ footer{max-width:1340px;margin:0 auto;padding:0 max(3vw,16px) 36px;font-size:13p
 <button data-act="json">Dati (JSON)</button>
 <button data-act="undo" id="undo">Annulla ultima modifica</button>
 </div>
-<p class="note" id="modnote" hidden>Le modifiche restano salvate solo in questo browser. Per renderle definitive apri "Dati (JSON)", copia il testo e invialo a chi gestisce la pagina. <button data-act="reset">Ripristina originale</button></p>
+<p class="note" id="modnote" hidden>Le modifiche fatte qui restano solo in questo browser. Per renderle visibili a tutti apri "Dati (JSON)", copia il testo e incollalo al posto del contenuto di dati.json su GitHub. <button data-act="reset">Annulla le modifiche locali</button></p>
 </header>
 <main class="wrap">
 <div class="fig"><svg id="map" role="img" aria-label="Mappa radiale della Scuola e delle strutture collegate"></svg></div>
 <aside id="panel" aria-live="polite"></aside>
 </main>
-<footer>Dati aggiornati al 12 dicembre 2026. Fonti: programmazione didattica a.a. 2026/27, verbali del Consiglio della Scuola, siti istituzionali di UniCa e delle aziende sanitarie. Il pallino arancio segnala eventuali dati da verificare.</footer>
+<footer><span id="agg"></span>Fonti: programmazione didattica a.a. 2026/27, verbali del Consiglio della Scuola, siti istituzionali di UniCa e delle aziende sanitarie. Il pallino arancio segnala eventuali dati da verificare.</footer>
+<script type="application/json" id="dati-incorporati"></script>
 <script>
 {
-const DEFAULT={
-school:{name:"Scuola di Specializzazione in Fisica Medica",dept:"Dipartimento di Fisica, Università degli Studi di Cagliari",sede:"Complesso Universitario di Monserrato",url:"https://web.unica.it/unica/it/crs_140_54.page",
-groups:[
-{title:"Direzione",items:["Attilio Vittorio Vargiu — Direttore, triennio 2026–2029","Viviana Fanti — Coordinatrice didattica e Vice Direttrice"]},
-{title:"Comitato Didattico",items:[]},
-{title:"Commissione Tirocini",note:"Pianifica e coordina i tirocini.",items:["Stefano Loi — coordinatore","Luigi Barberini","Marianna Loi","Sara Piras","Ignazio Solla"]},
-{title:"Specializzandi attivi",items:["Gianmarco Tiddia — I anno (a.a. 2025/26, dal 02/11/2026)","Vanessa Pinna — I anno (a.a. 2025/26, dal 02/11/2026)","Lorenzo Minnai — I anno (a.a. 2025/26, dal 02/11/2026)","Edoardo Antonaci — III anno, rappresentante in Consiglio","Paolo Stochino — III anno, rappresentante in Consiglio"]},
-{title:"Supporto amministrativo della Scuola",items:["Roberta Barra — Dipartimento di Fisica; gestione amministrativa della Scuola"]},
-{title:"Consiglio della Scuola",note:"Docenti e rappresentanti degli specializzandi.",items:["Luigi Barberini","Roberta Barra","Daniele Barrale","Rossana Bona","Pierluigi Bortignon","Matteo Ceccarelli","Daniele Chiriu","Corrado Cicalò","Andrea Contu","Silvia Durzu","Giuseppina Fadda","Viviana Fanti","Matteo Fraschini","Gianluca Gatto","Bruno Golosio","Claudia Lazzaro","Daniela Lintas","Marianna Loi","Stefano Loi","Francesco Loy","Piergiorgio Marini","Giovanna Massazza","Mariella Nieddu","Giorgio Nissardi","Franco Pinna","Sara Piras","Angela Poggiu","Luca Saba","Alessandra Serra","Ignazio Solla","Attilio Vittorio Vargiu","Romina Vargiu","Sergio Zucca","Edoardo Antonaci — rappresentante specializzandi","Paolo Stochino — rappresentante specializzandi"]},
-{title:"Insegnamenti frontali del Dipartimento di Fisica",items:["Attilio Vittorio Vargiu — Basi fisiche dell'ecografia e ultrasuoni (I anno)","Viviana Fanti — Radioprotezione I (I anno)","Bruno Golosio — Dosimetria delle radiazioni ionizzanti (I anno); Basi fisiche della diagnostica per immagini (I anno)","Matteo Ceccarelli — Biofisica (I anno)","Pierluigi Bortignon — Machine Learning per la Fisica (I anno)","Daniele Chiriu — Radiazioni non ionizzanti: laser biomedicali (II anno)","Igor Bodrenko — Radiobiologia (II anno)","Claudia Lazzaro — Analisi dati e metodi statistici (III anno, mutuato)"]},
-{title:"Insegnamenti da assegnare",note:"Da mettere a bando.",items:["Elettronica per la Medicina — II anno, 3 CFU (ING-INF/01)","Fondamenti di radioterapia oncologica — III anno, 2 CFU (MED/36)"]}
-],
-courses:[["I", "Anatomia", "2", "Francesco Loy", "Dip. Scienze Biomediche"], ["I", "Machine Learning per la Fisica", "2", "Pierluigi Bortignon", "Dip. di Fisica"], ["I", "Radiodiagnostica medica", "2", "Luca Saba", "Dip. Scienze Mediche e Sanità Pubblica"], ["I", "Biologia", "2", "Mariella Nieddu", "Dip. Scienze Biomediche"], ["I", "Biofisica", "2", "Matteo Ceccarelli", "Dip. di Fisica"], ["I", "Dosimetria delle radiazioni ionizzanti", "3", "Bruno Golosio", "Dip. di Fisica"], ["I", "Radioprotezione I", "2", "Viviana Fanti", "Dip. di Fisica"], ["I", "Tirocinio diagnostica per immagini I (parte frontale)", "1", "Sergio Zucca", "ARNAS Brotzu"], ["I", "Basi fisiche della diagnostica per immagini", "2", "Bruno Golosio", "Dip. di Fisica"], ["I", "Basi fisiche dell'ecografia e ultrasuoni", "1", "Attilio Vittorio Vargiu", "Dip. di Fisica"], ["I", "Tecnologie e strumentazione nucleare", "3", "Andrea Contu", "INFN Cagliari"], ["I", "Fisiologia", "2", "Romina Vargiu", "Dip. Scienze Biomediche"], ["II", "Elettronica per la Medicina", "3", "Da assegnare", "bando"], ["II", "Radiazioni non ionizzanti: campi elettromagnetici", "2", "Gianluca Gatto", "DIEE"], ["II", "Radioprotezione II", "2", "Stefano Loi", "già ARNAS Brotzu"], ["II", "Risonanza magnetica nucleare", "1", "Luigi Barberini", "AOU Cagliari"], ["II", "Basi fisiche della medicina nucleare", "2", "Corrado Cicalò", "INFN Cagliari"], ["II", "Radiazioni non ionizzanti", "1", "Gianluca Gatto", "DIEE"], ["II", "Radiazioni non ionizzanti: laser biomedicali", "1", "Daniele Chiriu", "Dip. di Fisica"], ["II", "Diagnostica per immagini in medicina nucleare", "1", "Alessandra Serra", "Dip. Scienze Mediche e Sanità Pubblica"], ["II", "Radiobiologia", "2", "Igor Bodrenko", "Dip. di Fisica"], ["II", "Lingua inglese", "3", "Centro Linguistico di Ateneo", "CLA"], ["II", "Applicazioni avanzate di informatica medica", "2", "Matteo Fraschini", "DIEE"], ["III", "Basi fisiche della radioterapia e dosimetria", "2", "Giorgio Nissardi", "ARNAS Brotzu"], ["III", "Analisi dati e metodi statistici (mutuato)", "2", "Claudia Lazzaro", "Dip. di Fisica"], ["III", "Fondamenti di radioterapia oncologica", "2", "Da assegnare", "bando"], ["III", "Tirocinio brachiterapia I (parte frontale)", "1", "Sara Piras / Piergiorgio Marini", "ARNAS Brotzu / AOU Sassari"], ["III", "Tirocinio radioterapia I (parte frontale)", "1", "Giuseppina Fadda / Giovanna Massazza / Angela Poggiu", "ARNAS Brotzu / ARNAS Brotzu / AOU Sassari"], ["III", "Tirocinio terapia radiometabolica (parte frontale)", "1", "Mattia Spada / Angela Poggiu", "ARNAS Brotzu / AOU Sassari"], ["III", "Radioprotezione III", "2", "Marianna Loi", "ASL Cagliari"]]},
-structures:[
-{id:"brotzu",name:"ARNAS G. Brotzu",short:"ARNAS Brotzu",abbr:"BRZ",cat:"rete",city:"Cagliari",url:"https://www.aobrotzu.it",ref:"Sergio Zucca — Direttore della Fisica Sanitaria",desc:"Comprende anche l'Ospedale Oncologico A. Businco e il Microcitemico A. Cao. Qui opera la maggior parte dei docenti SSN della Scuola. La Fisica Sanitaria ha sede principale al P.O. Businco e una sede distaccata al P.O. San Michele.",units:[
-{name:"Fisica Sanitaria — Diagnostica per immagini",short:"Diagnostica per immagini",people:["Sergio Zucca"],acts:[["I","Tirocinio diagnostica per immagini I","1 + 10"]]},
-{name:"Fisica Sanitaria — Radioprotezione",short:"Radioprotezione",people:["Stefano Loi"],acts:[["II","Radioprotezione II","2 + 12"]]},
-{name:"Medicina nucleare",people:["Silvia Durzu"],acts:[["II","Tirocinio medicina nucleare (con F. Pinna, AOU Sassari)","14"]]},
-{name:"Radioterapia",people:["Giuseppina Fadda","Giovanna Massazza","Daniele Barrale","Giorgio Nissardi"],acts:[["III","Tirocinio radioterapia I (Fadda, Massazza, con A. Poggiu, AOU Sassari)","1 + 6"],["III","Tirocinio radioterapia II (Barrale, con A. Poggiu, AOU Sassari)","6"],["III","Basi fisiche della radioterapia e dosimetria (Nissardi)","2"]]},
-{name:"Brachiterapia",people:["Sara Piras"],acts:[["III","Tirocinio brachiterapia I (con P. Marini, AOU Sassari)","1 + 1"],["III","Tirocinio brachiterapia II (con R. Bona, AOU Sassari)","2"]]},
-{name:"Terapia radiometabolica",people:["Mattia Spada"],acts:[["III","Tirocinio terapia radiometabolica (con A. Poggiu, AOU Sassari)","1 + 6"]]}]},
-{id:"aouca",name:"AOU di Cagliari — Policlinico Duilio Casula",short:"AOU Cagliari",abbr:"AOU",cat:"rete",city:"Monserrato",url:"https://www.aoucagliari.it",ref:"Luigi Barberini — fisico medico",desc:"Azienda Ospedaliero-Universitaria.",units:[
-{name:"Fisica medica",people:["Luigi Barberini"],acts:[["I","Tirocinio radioprotezione I","12"],["II","Risonanza magnetica nucleare","1 + 3"]]}]},
-
-   <!--L’AOUCa ha una medicina nucleare operativa, e il Dott. Barberini ha esperienza ed accesso a strutture ROA e segnatamente a laser medicali in uso in vari reparti. 
-   Inoltre, l'AOUCa può fornire supporto come risorsa operativa per la Radioprotezione.-->
-   
-{id:"asl",name:"ASL Cagliari — Fisica Sanitaria",short:"ASL Cagliari",abbr:"ASL",cat:"rete",city:"Cagliari",ref:"Marianna Loi, Ignazio Solla — dirigenti fisici medici",desc:"",units:[
-{name:"Radioprotezione",people:["Marianna Loi"],acts:[["III","Radioprotezione III","2 + 12"]]},
-{name:"Diagnostica per immagini",people:["Ignazio Solla"],acts:[["II","Tirocinio diagnostica per immagini II","12"]]}]},
-{id:"aouss",name:"AOU di Sassari — S.S.D. Fisica Sanitaria",short:"AOU Sassari",abbr:"SS",cat:"rete",city:"Sassari",url:"https://www.aousassari.it",ref:"Piergiorgio Marini — responsabile S.S.D. Fisica Sanitaria",desc:"Quattro dirigenti fisici medici dell'AOU sono co-docenti dei tirocini: gli specializzandi possono svolgere a Sassari parte del percorso, in particolare il III anno. Altri dirigenti fisici medici della struttura: Giacomo Serra, Luisella Stori.",units:[
-{name:"Brachiterapia",people:["Piergiorgio Marini","Rossana Bona"],acts:[["III","Tirocinio brachiterapia I (Marini, con S. Piras)","1 + 1"],["III","Tirocinio brachiterapia II (Bona, con S. Piras)","2"]]},
-{name:"Radioterapia e terapia radiometabolica",short:"Radioterapia e radiometabolica",people:["Angela Poggiu"],acts:[["III","Tirocinio radioterapia I","1 + 6"],["III","Tirocinio radioterapia II","6"],["III","Tirocinio terapia radiometabolica","1 + 6"]]},
-{name:"Medicina nucleare",people:["Franco Pinna"],acts:[["II","Tirocinio medicina nucleare (con S. Durzu)","14"]]}]},
-{id:"mater",name:"Mater Olbia Hospital",short:"Mater Olbia",abbr:"MAT",cat:"conv",city:"Olbia",url:"https://www.materolbia.com",ref:"Davide Cusumano — dirigente fisico medico",desc:"Non fa parte della rete formativa: convenzione per i tirocini degli specializzandi. Cusumano coordina la sezione regionale dell'AIFM.",units:[
-{name:"Fisica medica",people:["Davide Cusumano"],acts:[]}]},
-{id:"dsb",name:"Dipartimento di Scienze Biomediche",short:"Scienze Biomediche",abbr:"DSB",cat:"did",city:"Monserrato",desc:"Insegnamenti di base del I anno.",units:[
-{name:"Francesco Loy",people:["Francesco Loy"],acts:[["I","Anatomia","2"]]},
-{name:"Mariella Nieddu",people:["Mariella Nieddu"],acts:[["I","Biologia","2"]]},
-{name:"Romina Vargiu",people:["Romina Vargiu"],acts:[["I","Fisiologia","2"]]}]},
-{id:"dsmsp",name:"Dipartimento di Scienze Mediche e Sanità Pubblica",short:"Sc. Mediche e Sanità Pubbl.",abbr:"DSM",cat:"did",city:"Monserrato",units:[
-{name:"Luca Saba",people:["Luca Saba"],acts:[["I","Radiodiagnostica medica","2"]]},
-{name:"Alessandra Serra",people:["Alessandra Serra"],acts:[["II","Diagnostica per immagini in medicina nucleare","1"]]}]},
-{id:"infn",name:"INFN — Sezione di Cagliari",short:"INFN Cagliari",abbr:"INFN",cat:"did",city:"Monserrato",url:"https://www.ca.infn.it",desc:"Incarichi di insegnamento in base alla convenzione UniCa–INFN.",units:[
-{name:"Andrea Contu",people:["Andrea Contu"],acts:[["I","Tecnologie e strumentazione nucleare","3"]]},
-{name:"Corrado Cicalò",people:["Corrado Cicalò"],acts:[["II","Basi fisiche della medicina nucleare","2"]]}]},
-{id:"diee",name:"Dipartimento di Ingegneria Elettrica ed Elettronica",short:"Ingegneria (DIEE)",abbr:"DIEE",cat:"did",city:"Cagliari",units:[
-{name:"Gianluca Gatto",people:["Gianluca Gatto"],acts:[["II","Radiazioni non ionizzanti: campi elettromagnetici","2 + 1"],["II","Radiazioni non ionizzanti","1"]]},
-{name:"Matteo Fraschini",people:["Matteo Fraschini"],acts:[["II","Applicazioni avanzate di informatica medica","2"]]}]},
-{id:"cla",name:"Centro Linguistico di Ateneo",short:"Centro Linguistico",abbr:"CLA",cat:"did",city:"Cagliari",units:[],desc:"Lingua inglese, II anno (3 CFU)."},
-{id:"sds-med",name:"Facoltà di Medicina e Chirurgia — Ufficio di coordinamento e supporto delle Scuole di Specializzazione di Area Sanitaria",short:"Ufficio SdS Area Sanitaria",abbr:"SdS",cat:"adm",city:"Monserrato",url:"https://web.unica.it/unica/it/crs_140_3_1.page",ref:"Alberto Coppola — Funzionario responsabile",desc:"Coordina le Scuole di area sanitaria per conto della Facoltà: regolamento, elezioni dei Direttori, linee guida e convenzioni per i tirocini, programmazione didattica ed ESSE3, sito web, corsi comuni, accreditamento, sessioni di diploma, visite mediche e corsi sulla sicurezza. Ricevimento su appuntamento.",units:[
-{name:"Alberto Coppola",people:["Alberto Coppola"],acts:[],info:["Funzionario responsabile","alberto.coppola@unica.it · sds.areasanitaria@unica.it","Tel. 070 675 3129 · 333 492 7436","Cittadella Universitaria di Monserrato, Blocco I, 2° piano"]}]},
-{id:"ddo",name:"Direzione per la Didattica e l'Orientamento — Settore Scuole di Specializzazione ed Esami di Stato",short:"Segreteria post lauream",abbr:"DDO",cat:"adm",city:"Cagliari",url:"https://www.unica.it/it/ateneo/organizzazione/organo-di-gestione/direzioni-coordinamenti-e-settori/direzione-didattica-e",ref:"Giuseppa Locci — Dirigente; Monica Lai — Responsabile del Settore",desc:"Segreteria post lauream dell'Ateneo: bandi di ammissione, immatricolazioni e carriere degli specializzandi, borse e indennità, decreti rettorali, conseguimento del titolo. Email del Settore: specializzazioni@unica.it.",units:[
-{name:"Giuseppa Locci",people:["Giuseppa Locci"],acts:[],info:["Dirigente","glocci@amm.unica.it · Tel. 070 675 2060","Via Università 40, Cagliari"]},
-{name:"Alessandra Ortu",people:["Alessandra Ortu"],acts:[],info:["Coordinatrice Orientamento e Post Lauream","aortu@amm.unica.it · Tel. 070 675 2045"]},
-{name:"Monica Lai",people:["Monica Lai"],acts:[],info:["Responsabile del Settore","monica.lai@amm.unica.it · Tel. 070 675 2089"]},
-{name:"Stefania Putzulu",people:["Stefania Putzulu"],acts:[],info:["Collaboratrice","sputzulu@amm.unica.it · Tel. 070 675 6497","Via San Giorgio 12, Cagliari"]},
-{name:"Stefania Massa",people:["Stefania Massa"],acts:[],info:["Collaboratrice","stefamassa@amm.unica.it · Tel. 070 675 6499"]},
-{name:"Alessandra Maccioni",people:["Alessandra Maccioni"],acts:[],info:["Collaboratrice","alessandra.maccioni@amm.unica.it · Tel. 070 675 6496"]},
-{name:"Valeria Doratiotto",people:["Valeria Doratiotto"],acts:[],info:["Collaboratrice","valeria.doratiotto@unica.it · Tel. 070 675 6415"]}]}
-]};
-const KEY='ssfm-organigramma-v12',clone=o=>JSON.parse(JSON.stringify(o));
-let D=null;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!D||!Array.isArray(D.structures)||!D.school)D=clone(DEFAULT);
+const KEY='ssfm-organigramma-locale',clone=o=>JSON.parse(JSON.stringify(o));
+let BASE=null,D=null,baseSig='';
+const sig=t=>{let h=5381;for(let i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))>>>0;return t.length+':'+h};
+function fmt(v,ind=''){const n=ind+'  ';if(Array.isArray(v)){if(!v.length)return '[]';if(v.every(x=>x===null||typeof x!=='object')){const one='['+v.map(x=>JSON.stringify(x)).join(', ')+']';if(one.length+ind.length<=110)return one}return '[\n'+v.map(x=>n+fmt(x,n)).join(',\n')+'\n'+ind+']'}if(v&&typeof v==='object'){const k=Object.keys(v);if(!k.length)return '{}';return '{\n'+k.map(key=>n+JSON.stringify(key)+': '+fmt(v[key],n)).join(',\n')+'\n'+ind+'}'}return JSON.stringify(v)}
 let sel={t:'school'},edit=false,q='',form=null;const hidden=new Set(),hist=[];
 const CAT={rete:{label:'Rete formativa',c:'var(--rete)'},conv:{label:'Convenzioni per tirocini',c:'var(--conv)'},did:{label:'Didattica frontale',c:'var(--did)'},adm:{label:'Supporto amministrativo',c:'var(--adm)'}};
 const ORDER=['rete','conv','did','adm'];
@@ -159,10 +100,11 @@ const trunc=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
 const hl=s=>{const e=esc(s);if(!q)return e;const i=s.toLowerCase().indexOf(q);return i<0?e:esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))};
 const match=o=>!!q&&JSON.stringify(o).toLowerCase().includes(q);
 const $=id=>document.getElementById(id),svg=$('map'),panel=$('panel');
-function commit(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}renderAll()}
+function commit(){try{localStorage.setItem(KEY,JSON.stringify({sig:baseSig,data:D}))}catch(e){}renderAll()}
 function change(fn){hist.push(clone(D));if(hist.length>40)hist.shift();fn();commit()}
 
 function draw(){
+if(!D)return;
 const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
 const narrow=W<560,cx=W/2,cy=H/2,kx=Math.min(1.5,Math.max(1,W/H*.92)),room=narrow?18:160;
 const R=Math.max(90,Math.min((W/2-room)/(.8*kx),(H/2-28)/.8));
@@ -242,7 +184,7 @@ function field([k,l,t,h],v){
  if(t==='check')return `<label class="f"><input type="checkbox" id="f_${k}"${v?' checked':''}> ${esc(l)}</label>`;
  return lab+`<input class="fi" id="f_${k}" value="${esc(v||'')}">`}
 function formHTML(){
- if(form.kind==='json')return `<h2>Dati della mappa</h2><p class="mut">Copia questo testo per conservare le modifiche, oppure incolla qui dati salvati in precedenza e premi Applica.</p><textarea class="fi json" id="f_json">${esc(JSON.stringify(D,null,1))}</textarea><p class="warnb" id="jerr"></p><div class="row"><button data-act="copy">Copia</button><button data-act="applyjson">Applica</button><button data-act="cancel">Chiudi</button></div>`;
+ if(form.kind==='json')return `<h2>Dati della mappa</h2><p class="mut">Questo è il contenuto di <b>dati.json</b> con le tue modifiche. Per renderle visibili a tutti: premi Copia, apri dati.json su GitHub, sostituisci tutto il contenuto con quello copiato e salva (Commit). Puoi anche incollare qui un testo salvato in precedenza e premere Applica.</p><textarea class="fi json" id="f_json">${esc(fmt(D))}</textarea><p class="warnb" id="jerr"></p><div class="row"><button data-act="copy">Copia</button><button data-act="applyjson">Applica</button><button data-act="cancel">Chiudi</button></div>`;
  const v=form.vals,titles={courses:'Modifica insegnamenti frontali',str:form.idx==null?'Nuova struttura':'Modifica struttura',unit:form.j==null?'Nuova unità':'Modifica unità',group:'Modifica elenco'};
  return `<h2>${titles[form.kind]}</h2><form id="frm">${F[form.kind].map(f=>field(f,v[f[0]])).join('')}<div class="row" style="margin-top:16px"><button type="submit">Salva</button><button type="button" data-act="cancel">Annulla</button></div></form>`}
 function readForm(){const o={};for(const [k,,t] of F[form.kind]){const e=$('f_'+k);o[k]=t==='check'?e.checked:e.value.trim()}return o}
@@ -255,10 +197,10 @@ function renderPanel(){
 }
 function renderChips(){
  $('chips').innerHTML=ORDER.map(k=>{const n=D.structures.filter(s=>s.cat===k).length;return `<button class="chip" data-cat="${k}" aria-pressed="${!hidden.has(k)}"><span class="dot" style="background:${CAT[k].c}"></span>${esc(CAT[k].label)} (${n})</button>`}).join('');
- $('modnote').hidden=JSON.stringify(D)===JSON.stringify(DEFAULT);$('undo').disabled=!hist.length;
+ $('modnote').hidden=JSON.stringify(D)===JSON.stringify(BASE);$('undo').disabled=!hist.length;
  document.body.classList.toggle('editing',edit);$('editbtn').setAttribute('aria-pressed',edit);
 }
-function renderAll(){renderChips();draw();renderPanel()}
+function renderAll(){if(!D)return;renderChips();draw();renderPanel()}
 
 const cur=()=>D.structures.find(x=>x.id===sel.id);
 function act(a,b){
@@ -275,7 +217,7 @@ function act(a,b){
   if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Clicca di nuovo per confermare';return}
   if(a==='delunit'){change(()=>{cur().units.splice(+b.dataset.j,1);sel.u=null});return}
   if(a==='delstr'){change(()=>{D.structures=D.structures.filter(x=>x.id!==sel.id);sel={t:'school'}});return}
-  change(()=>{D=clone(DEFAULT);sel={t:'school'};form=null});return}
+  change(()=>{D=clone(BASE);sel={t:'school'};form=null});return}
  else if(a==='undo'){if(hist.length){D=hist.pop();form=null;commit()}return}
  else if(a==='copy'){const t=$('f_json');navigator.clipboard?.writeText(t.value).then(()=>{b.textContent='Copiato'},()=>{t.select()})??t.select();return}
  else if(a==='applyjson'){try{const n=JSON.parse($('f_json').value);if(!n.school||!Array.isArray(n.structures))throw 0;change(()=>{D=n;form=null;sel={t:'school'}})}catch(e){$('jerr').textContent='Il testo non è valido: controlla di averlo incollato per intero.'}return}
@@ -305,7 +247,22 @@ function alertMsg(){const f=$('frm');if(f&&!f.querySelector('.warnb'))f.insertAd
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();if(q.length<2)q='';draw();if(!form)renderPanel()});
 $('editbtn').addEventListener('click',()=>{edit=!edit;form=null;renderAll()});
 const ro=new ResizeObserver(draw);ro.observe(svg);
-renderAll();
+async function start(){
+ let txt=null;
+ try{const r=await fetch('dati.json',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);txt=await r.text()}
+ catch(e){const el=$('dati-incorporati');if(el&&el.textContent.trim())txt=el.textContent}
+ if(txt==null){showErr('Non riesco a leggere il file dati.json. Se hai aperto la pagina da un file sul computer, usa la versione autonoma contenuta nello zip.');return}
+ try{BASE=JSON.parse(txt)}catch(e){showErr('Il file dati.json contiene un errore di scrittura: '+e.message+where(txt,e.message));return}
+ if(!BASE||!BASE.school||!Array.isArray(BASE.structures)){showErr('Il file dati.json non ha la struttura attesa: mancano "school" o "structures".');return}
+ baseSig=sig(JSON.stringify(BASE));
+ try{const sv=JSON.parse(localStorage.getItem(KEY));if(sv&&sv.sig===baseSig&&sv.data&&sv.data.school)D=sv.data}catch(e){}
+ if(!D)D=clone(BASE);
+ $('agg').textContent=BASE.aggiornato?'Dati aggiornati al '+BASE.aggiornato+'. ':'';
+ renderAll();
+}
+function where(txt,msg){if(/line \d+/i.test(msg))return '';const m=/position (\d+)/.exec(msg);if(!m)return '';const pre=txt.slice(0,+m[1]).split('\n');return ' (riga '+pre.length+', colonna '+(pre[pre.length-1].length+1)+')'}
+function showErr(msg){panel.innerHTML=`<h2>Errore nei dati</h2><p>${esc(msg)}</p><p class="mut">Correggi dati.json su GitHub, oppure riporta il file alla versione precedente dalla sua cronologia (History). Errori frequenti: una virgola mancante o in più, virgolette tipografiche “ ” al posto di quelle dritte ", virgolette dritte dentro un testo.</p>`}
+start();
 }
 </script>
 </body></html>

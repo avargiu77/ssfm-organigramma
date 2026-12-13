@@ -1,0 +1,529 @@
+{
+  "aggiornato": "13 dicembre 2026",
+  "school": {
+    "name": "Scuola di Specializzazione in Fisica Medica",
+    "dept": "Dipartimento di Fisica, Università degli Studi di Cagliari",
+    "sede": "Complesso Universitario di Monserrato",
+    "url": "https://web.unica.it/unica/it/crs_140_54.page",
+    "groups": [
+      {
+        "title": "Direzione",
+        "items": [
+          "Attilio Vittorio Vargiu — Direttore, triennio 2026–2029",
+          "Viviana Fanti — Coordinatrice didattica e Vice Direttrice"
+        ]
+      },
+      {
+        "title": "Comitato Didattico",
+        "items": []
+      },
+      {
+        "title": "Commissione Tirocini",
+        "items": ["Stefano Loi — coordinatore", "Luigi Barberini", "Marianna Loi", "Sara Piras", "Ignazio Solla"]
+      },
+      {
+        "title": "Specializzandi attivi",
+        "items": [
+          "Gianmarco Tiddia — I anno",
+          "Vanessa Pinna — I anno",
+          "Lorenzo Minnai — I anno",
+          "Edoardo Antonaci — III anno, rappresentante in Consiglio",
+          "Paolo Stochino — III anno, rappresentante in Consiglio"
+        ]
+      },
+      {
+        "title": "Supporto amministrativo della Scuola",
+        "items": ["Roberta Barra — Dipartimento di Fisica; gestione amministrativa della Scuola"]
+      },
+      {
+        "title": "Consiglio della Scuola",
+        "items": [
+          "Luigi Barberini",
+          "Roberta Barra",
+          "Daniele Barrale",
+          "Rossana Bona",
+          "Pierluigi Bortignon",
+          "Matteo Ceccarelli",
+          "Daniele Chiriu",
+          "Corrado Cicalò",
+          "Andrea Contu",
+          "Silvia Durzu",
+          "Giuseppina Fadda",
+          "Viviana Fanti",
+          "Matteo Fraschini",
+          "Gianluca Gatto",
+          "Bruno Golosio",
+          "Claudia Lazzaro",
+          "Daniela Lintas",
+          "Marianna Loi",
+          "Stefano Loi",
+          "Francesco Loy",
+          "Piergiorgio Marini",
+          "Giovanna Massazza",
+          "Mariella Nieddu",
+          "Giorgio Nissardi",
+          "Franco Pinna",
+          "Sara Piras",
+          "Angela Poggiu",
+          "Luca Saba",
+          "Alessandra Serra",
+          "Ignazio Solla",
+          "Attilio Vittorio Vargiu",
+          "Romina Vargiu",
+          "Sergio Zucca",
+          "Edoardo Antonaci — rappresentante specializzandi",
+          "Paolo Stochino — rappresentante specializzandi"
+        ]
+      },
+      {
+        "title": "Insegnamenti frontali del Dipartimento di Fisica",
+        "items": [
+          "Attilio Vittorio Vargiu — Basi fisiche dell'ecografia e ultrasuoni (I anno)",
+          "Viviana Fanti — Radioprotezione I (I anno)",
+          "Bruno Golosio — Dosimetria delle radiazioni ionizzanti (I anno); Basi fisiche della diagnostica per immagini (I anno)",
+          "Matteo Ceccarelli — Biofisica (I anno)",
+          "Pierluigi Bortignon — Machine Learning per la Fisica (I anno)",
+          "Daniele Chiriu — Radiazioni non ionizzanti: laser biomedicali (II anno)",
+          "Igor Bodrenko — Radiobiologia (II anno)",
+          "Claudia Lazzaro — Analisi dati e metodi statistici (III anno, mutuato)"
+        ]
+      },
+      {
+        "title": "Insegnamenti da assegnare",
+        "note": "Da mettere a bando.",
+        "items": [
+          "Elettronica per la Medicina — II anno, 3 CFU (ING-INF/01)",
+          "Fondamenti di radioterapia oncologica — III anno, 2 CFU (MED/36)"
+        ]
+      }
+    ],
+    "courses": [
+      ["I", "Anatomia", "2", "Francesco Loy", "Dip. Scienze Biomediche"],
+      ["I", "Machine Learning per la Fisica", "2", "Pierluigi Bortignon", "Dip. di Fisica"],
+      ["I", "Radiodiagnostica medica", "2", "Luca Saba", "Dip. Scienze Mediche e Sanità Pubblica"],
+      ["I", "Biologia", "2", "Mariella Nieddu", "Dip. Scienze Biomediche"],
+      ["I", "Biofisica", "2", "Matteo Ceccarelli", "Dip. di Fisica"],
+      ["I", "Dosimetria delle radiazioni ionizzanti", "3", "Bruno Golosio", "Dip. di Fisica"],
+      ["I", "Radioprotezione I", "2", "Viviana Fanti", "Dip. di Fisica"],
+      ["I", "Tirocinio diagnostica per immagini I (parte frontale)", "1", "Sergio Zucca", "ARNAS Brotzu"],
+      ["I", "Basi fisiche della diagnostica per immagini", "2", "Bruno Golosio", "Dip. di Fisica"],
+      ["I", "Basi fisiche dell'ecografia e ultrasuoni", "1", "Attilio Vittorio Vargiu", "Dip. di Fisica"],
+      ["I", "Tecnologie e strumentazione nucleare", "3", "Andrea Contu", "INFN Cagliari"],
+      ["I", "Fisiologia", "2", "Romina Vargiu", "Dip. Scienze Biomediche"],
+      ["II", "Elettronica per la Medicina", "3", "Da assegnare", "bando"],
+      ["II", "Radiazioni non ionizzanti: campi elettromagnetici", "2", "Gianluca Gatto", "DIEE"],
+      ["II", "Radioprotezione II", "2", "Stefano Loi", ""],
+      ["II", "Risonanza magnetica nucleare", "1", "Luigi Barberini", "AOU Cagliari"],
+      ["II", "Basi fisiche della medicina nucleare", "2", "Corrado Cicalò", "INFN Cagliari"],
+      ["II", "Radiazioni non ionizzanti", "1", "Gianluca Gatto", "DIEE"],
+      ["II", "Radiazioni non ionizzanti: laser biomedicali", "1", "Daniele Chiriu", "Dip. di Fisica"],
+      [
+        "II",
+        "Diagnostica per immagini in medicina nucleare",
+        "1",
+        "Alessandra Serra",
+        "Dip. Scienze Mediche e Sanità Pubblica"
+      ],
+      ["II", "Radiobiologia", "2", "Igor Bodrenko", "Dip. di Fisica"],
+      ["II", "Lingua inglese", "3", "Centro Linguistico di Ateneo", "CLA"],
+      ["II", "Applicazioni avanzate di informatica medica", "2", "Matteo Fraschini", "DIEE"],
+      ["III", "Basi fisiche della radioterapia e dosimetria", "2", "Giorgio Nissardi", "ARNAS Brotzu"],
+      ["III", "Analisi dati e metodi statistici (mutuato)", "2", "Claudia Lazzaro", "Dip. di Fisica"],
+      ["III", "Fondamenti di radioterapia oncologica", "2", "Da assegnare", "bando"],
+      [
+        "III",
+        "Tirocinio brachiterapia I (parte frontale)",
+        "1",
+        "Sara Piras / Piergiorgio Marini",
+        "ARNAS Brotzu / AOU Sassari"
+      ],
+      [
+        "III",
+        "Tirocinio radioterapia I (parte frontale)",
+        "1",
+        "Giuseppina Fadda / Giovanna Massazza / Angela Poggiu",
+        "ARNAS Brotzu / ARNAS Brotzu / AOU Sassari"
+      ],
+      [
+        "III",
+        "Tirocinio terapia radiometabolica (parte frontale)",
+        "1",
+        "Mattia Spada / Angela Poggiu",
+        "ARNAS Brotzu / AOU Sassari"
+      ],
+      ["III", "Radioprotezione III", "2", "Marianna Loi", "ASL Cagliari"]
+    ]
+  },
+  "structures": [
+    {
+      "id": "brotzu",
+      "name": "ARNAS G. Brotzu",
+      "short": "ARNAS Brotzu",
+      "abbr": "BRZ",
+      "cat": "rete",
+      "city": "Cagliari",
+      "url": "https://www.aobrotzu.it",
+      "ref": "Sergio Zucca — Direttore della Fisica Sanitaria",
+      "desc": "Comprende anche l'Ospedale Oncologico A. Businco e il Microcitemico A. Cao. La Fisica Sanitaria ha sede al P.O. Businco, con una sede distaccata al P.O. San Michele.",
+      "units": [
+        {
+          "name": "Fisica Sanitaria — Diagnostica per immagini",
+          "short": "Diagnostica per immagini",
+          "people": ["Sergio Zucca"],
+          "acts": [
+            ["I", "Tirocinio diagnostica per immagini I", "1 + 10"]
+          ]
+        },
+        {
+          "name": "Fisica Sanitaria — Radioprotezione",
+          "short": "Radioprotezione",
+          "people": ["Stefano Loi"],
+          "acts": [
+            ["II", "Radioprotezione II", "2 + 12"]
+          ]
+        },
+        {
+          "name": "Medicina nucleare",
+          "people": ["Silvia Durzu"],
+          "acts": [
+            ["II", "Tirocinio medicina nucleare (con F. Pinna, AOU Sassari)", "14"]
+          ]
+        },
+        {
+          "name": "Radioterapia",
+          "people": ["Giuseppina Fadda", "Giovanna Massazza", "Daniele Barrale", "Giorgio Nissardi"],
+          "acts": [
+            ["III", "Tirocinio radioterapia I (Fadda, Massazza, con A. Poggiu, AOU Sassari)", "1 + 6"],
+            ["III", "Tirocinio radioterapia II (Barrale, con A. Poggiu, AOU Sassari)", "6"],
+            ["III", "Basi fisiche della radioterapia e dosimetria (Nissardi)", "2"]
+          ]
+        },
+        {
+          "name": "Brachiterapia",
+          "people": ["Sara Piras"],
+          "acts": [
+            ["III", "Tirocinio brachiterapia I (con P. Marini, AOU Sassari)", "1 + 1"],
+            ["III", "Tirocinio brachiterapia II (con R. Bona, AOU Sassari)", "2"]
+          ]
+        },
+        {
+          "name": "Terapia radiometabolica",
+          "people": ["Mattia Spada"],
+          "acts": [
+            ["III", "Tirocinio terapia radiometabolica (con A. Poggiu, AOU Sassari)", "1 + 6"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aouca",
+      "name": "AOU di Cagliari — Policlinico Duilio Casula",
+      "short": "AOU Cagliari",
+      "abbr": "AOU",
+      "cat": "rete",
+      "city": "Monserrato",
+      "url": "https://www.aoucagliari.it",
+      "ref": "Luigi Barberini — fisico medico",
+      "desc": "Azienda Ospedaliero-Universitaria.",
+      "nota_interna": "L'AOUCa ha una medicina nucleare operativa, e il Dott. Barberini ha esperienza ed accesso a strutture ROA e segnatamente a laser medicali in uso in vari reparti. Inoltre, l'AOUCa può fornire supporto come risorsa operativa per la Radioprotezione.",
+      "units": [
+        {
+          "name": "Fisica medica",
+          "people": ["Luigi Barberini"],
+          "acts": [
+            ["I", "Tirocinio radioprotezione I", "12"],
+            ["II", "Risonanza magnetica nucleare", "1 + 3"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asl",
+      "name": "ASL Cagliari — Fisica Sanitaria",
+      "short": "ASL Cagliari",
+      "abbr": "ASL",
+      "cat": "rete",
+      "city": "Cagliari",
+      "ref": "Marianna Loi, Ignazio Solla — dirigenti fisici medici",
+      "desc": "",
+      "units": [
+        {
+          "name": "Radioprotezione",
+          "people": ["Marianna Loi"],
+          "acts": [
+            ["III", "Radioprotezione III", "2 + 12"]
+          ]
+        },
+        {
+          "name": "Diagnostica per immagini",
+          "people": ["Ignazio Solla"],
+          "acts": [
+            ["II", "Tirocinio diagnostica per immagini II", "12"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aouss",
+      "name": "AOU di Sassari — S.S.D. Fisica Sanitaria",
+      "short": "AOU Sassari",
+      "abbr": "SS",
+      "cat": "rete",
+      "city": "Sassari",
+      "url": "https://www.aousassari.it",
+      "ref": "Piergiorgio Marini — responsabile S.S.D. Fisica Sanitaria",
+      "desc": "Gli specializzandi possono svolgere a Sassari parte dei tirocini, in particolare del III anno.",
+      "units": [
+        {
+          "name": "Brachiterapia",
+          "people": ["Piergiorgio Marini", "Rossana Bona"],
+          "acts": [
+            ["III", "Tirocinio brachiterapia I (Marini, con S. Piras)", "1 + 1"],
+            ["III", "Tirocinio brachiterapia II (Bona, con S. Piras)", "2"]
+          ]
+        },
+        {
+          "name": "Radioterapia e terapia radiometabolica",
+          "short": "Radioterapia e radiometabolica",
+          "people": ["Angela Poggiu"],
+          "acts": [
+            ["III", "Tirocinio radioterapia I", "1 + 6"],
+            ["III", "Tirocinio radioterapia II", "6"],
+            ["III", "Tirocinio terapia radiometabolica", "1 + 6"]
+          ]
+        },
+        {
+          "name": "Medicina nucleare",
+          "people": ["Franco Pinna"],
+          "acts": [
+            ["II", "Tirocinio medicina nucleare (con S. Durzu)", "14"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mater",
+      "name": "Mater Olbia Hospital",
+      "short": "Mater Olbia",
+      "abbr": "MAT",
+      "cat": "conv",
+      "city": "Olbia",
+      "url": "https://www.materolbia.com",
+      "ref": "Davide Cusumano — dirigente fisico medico",
+      "desc": "Convenzione per i tirocini degli specializzandi (struttura esterna alla rete formativa).",
+      "units": [
+        {
+          "name": "Fisica medica",
+          "people": ["Davide Cusumano"],
+          "acts": []
+        }
+      ]
+    },
+    {
+      "id": "dsb",
+      "name": "Dipartimento di Scienze Biomediche",
+      "short": "Scienze Biomediche",
+      "abbr": "DSB",
+      "cat": "did",
+      "city": "Monserrato",
+      "desc": "",
+      "units": [
+        {
+          "name": "Francesco Loy",
+          "people": ["Francesco Loy"],
+          "acts": [
+            ["I", "Anatomia", "2"]
+          ]
+        },
+        {
+          "name": "Mariella Nieddu",
+          "people": ["Mariella Nieddu"],
+          "acts": [
+            ["I", "Biologia", "2"]
+          ]
+        },
+        {
+          "name": "Romina Vargiu",
+          "people": ["Romina Vargiu"],
+          "acts": [
+            ["I", "Fisiologia", "2"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsmsp",
+      "name": "Dipartimento di Scienze Mediche e Sanità Pubblica",
+      "short": "Sc. Mediche e Sanità Pubbl.",
+      "abbr": "DSM",
+      "cat": "did",
+      "city": "Monserrato",
+      "desc": "",
+      "units": [
+        {
+          "name": "Luca Saba",
+          "people": ["Luca Saba"],
+          "acts": [
+            ["I", "Radiodiagnostica medica", "2"]
+          ]
+        },
+        {
+          "name": "Alessandra Serra",
+          "people": ["Alessandra Serra"],
+          "acts": [
+            ["II", "Diagnostica per immagini in medicina nucleare", "1"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infn",
+      "name": "INFN — Sezione di Cagliari",
+      "short": "INFN Cagliari",
+      "abbr": "INFN",
+      "cat": "did",
+      "city": "Monserrato",
+      "url": "https://www.ca.infn.it",
+      "desc": "",
+      "units": [
+        {
+          "name": "Andrea Contu",
+          "people": ["Andrea Contu"],
+          "acts": [
+            ["I", "Tecnologie e strumentazione nucleare", "3"]
+          ]
+        },
+        {
+          "name": "Corrado Cicalò",
+          "people": ["Corrado Cicalò"],
+          "acts": [
+            ["II", "Basi fisiche della medicina nucleare", "2"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diee",
+      "name": "Dipartimento di Ingegneria Elettrica ed Elettronica",
+      "short": "Ingegneria (DIEE)",
+      "abbr": "DIEE",
+      "cat": "did",
+      "city": "Cagliari",
+      "desc": "",
+      "units": [
+        {
+          "name": "Gianluca Gatto",
+          "people": ["Gianluca Gatto"],
+          "acts": [
+            ["II", "Radiazioni non ionizzanti: campi elettromagnetici", "2 + 1"],
+            ["II", "Radiazioni non ionizzanti", "1"]
+          ]
+        },
+        {
+          "name": "Matteo Fraschini",
+          "people": ["Matteo Fraschini"],
+          "acts": [
+            ["II", "Applicazioni avanzate di informatica medica", "2"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cla",
+      "name": "Centro Linguistico di Ateneo",
+      "short": "Centro Linguistico",
+      "abbr": "CLA",
+      "cat": "did",
+      "city": "Cagliari",
+      "desc": "",
+      "units": [
+        {
+          "name": "Lingua inglese",
+          "people": [],
+          "acts": [
+            ["II", "Lingua inglese", "3"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sds-med",
+      "name": "Facoltà di Medicina e Chirurgia — Ufficio di coordinamento e supporto delle Scuole di Specializzazione di Area Sanitaria",
+      "short": "Ufficio SdS Area Sanitaria",
+      "abbr": "SdS",
+      "cat": "adm",
+      "city": "Monserrato",
+      "url": "https://web.unica.it/unica/it/crs_140_3_1.page",
+      "ref": "Alberto Coppola — Funzionario responsabile",
+      "desc": "Supporto alle Scuole di area sanitaria: regolamento, elezioni dei Direttori, tirocini e convenzioni, programmazione didattica ed ESSE3, accreditamento, sessioni di diploma, visite mediche e corsi sulla sicurezza. Ricevimento su appuntamento.",
+      "units": [
+        {
+          "name": "Alberto Coppola",
+          "people": ["Alberto Coppola"],
+          "acts": [],
+          "info": [
+            "Funzionario responsabile",
+            "alberto.coppola@unica.it · sds.areasanitaria@unica.it",
+            "Tel. 070 675 3129 · 333 492 7436",
+            "Cittadella Universitaria di Monserrato, Blocco I, 2° piano"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ddo",
+      "name": "Direzione per la Didattica e l'Orientamento — Settore Scuole di Specializzazione ed Esami di Stato",
+      "short": "Segreteria post lauream",
+      "abbr": "DDO",
+      "cat": "adm",
+      "city": "Cagliari",
+      "url": "https://www.unica.it/it/ateneo/organizzazione/organo-di-gestione/direzioni-coordinamenti-e-settori/direzione-didattica-e",
+      "ref": "Giuseppa Locci — Dirigente; Monica Lai — Responsabile del Settore",
+      "desc": "Segreteria post lauream dell'Ateneo: bandi di ammissione, immatricolazioni e carriere degli specializzandi, borse e indennità, decreti rettorali, conseguimento del titolo. Email del Settore: specializzazioni@unica.it.",
+      "units": [
+        {
+          "name": "Giuseppa Locci",
+          "people": ["Giuseppa Locci"],
+          "acts": [],
+          "info": ["Dirigente", "glocci@amm.unica.it · Tel. 070 675 2060", "Via Università 40, Cagliari"]
+        },
+        {
+          "name": "Alessandra Ortu",
+          "people": ["Alessandra Ortu"],
+          "acts": [],
+          "info": ["Coordinatrice Orientamento e Post Lauream", "aortu@amm.unica.it · Tel. 070 675 2045"]
+        },
+        {
+          "name": "Monica Lai",
+          "people": ["Monica Lai"],
+          "acts": [],
+          "info": ["Responsabile del Settore", "monica.lai@amm.unica.it · Tel. 070 675 2089"]
+        },
+        {
+          "name": "Stefania Putzulu",
+          "people": ["Stefania Putzulu"],
+          "acts": [],
+          "info": ["Collaboratrice", "sputzulu@amm.unica.it · Tel. 070 675 6497", "Via San Giorgio 12, Cagliari"]
+        },
+        {
+          "name": "Stefania Massa",
+          "people": ["Stefania Massa"],
+          "acts": [],
+          "info": ["Collaboratrice", "stefamassa@amm.unica.it · Tel. 070 675 6499"]
+        },
+        {
+          "name": "Alessandra Maccioni",
+          "people": ["Alessandra Maccioni"],
+          "acts": [],
+          "info": ["Collaboratrice", "alessandra.maccioni@amm.unica.it · Tel. 070 675 6496"]
+        },
+        {
+          "name": "Valeria Doratiotto",
+          "people": ["Valeria Doratiotto"],
+          "acts": [],
+          "info": ["Collaboratrice", "valeria.doratiotto@unica.it · Tel. 070 675 6415"]
+        }
+      ]
+    }
+  ]
+}
